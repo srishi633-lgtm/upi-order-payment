@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Order Details</title>
+<style>
+body{font-family:Arial;background:#f5f5f5}
+.box{max-width:420px;margin:20px auto;background:#fff;padding:20px;border-radius:8px}
+input,textarea,button{width:100%;padding:10px;margin-top:10px}
+button{background:#ff9900;border:none;font-size:16px}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h3>Delivery Details</h3>
+
+<input required placeholder="Full Name">
+<input required placeholder="Mobile Number">
+<textarea required placeholder="Full Address"></textarea>
+<input required placeholder="City">
+<input required placeholder="State">
+<input required placeholder="Pincode">
+
+<p><b>Product Price: ₹53960</b></p>
+
+<button onclick="goPay()">Continue to Pay</button>
+</div>
+
+<script>
+function goPay(){
+  window.location.href="pay.html";
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pay Now</title>
+</head>
+<body style="text-align:center;font-family:Arial">
+
+<h2>Pay ₹53960</h2>
+<p>Product Purchase</p>
+
+<button onclick="payNow()" style="padding:15px 30px;font-size:18px">
+Pay Now
+</button>
+
+<script>
+function payNow(){
+  var upiId = "yourupi@bank";
+  var amount = "53960";
+  var note = "Product Order";
+
+  var url = "upi://pay?pa="+upiId+
+            "&pn=Your Business Name"+
+            "&am="+amount+
+            "&tn="+encodeURIComponent(note)+
+            "&cu=INR";
+
+  window.location.href = url;
+
+  setTimeout(function(){
+    window.location.href="invoice.html";
+  },3000);
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Invoice</title>
+<style>
+body{font-family:Arial}
+.box{max-width:700px;margin:auto;border:1px solid #000;padding:20px}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Invoice</h2>
+<p><b>Order ID:</b> ORD53960</p>
+<p><b>Date:</b> <script>document.write(new Date().toLocaleDateString())</script></p>
+
+<hr>
+
+<p><b>Product:</b> Premium Item</p>
+<p><b>Amount:</b> ₹53960</p>
+
+<hr>
+
+<p>Thank you for your order.</p>
+<p>This is a computer generated invoice.</p>
+
+</div>
+
+</body>
+</html>
